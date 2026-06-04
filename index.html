@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizQuest — Immersive Neon Trivia Arcade & Custom Creator</title>
+  <meta name="description" content="Test your wits with dynamic category quizzes or build and share your own custom quiz trivia games.">
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Local Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="arcade-cabinet">
+    <!-- Header -->
+    <header class="arcade-header">
+      <div class="arcade-logo">
+        <svg class="arcade-logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <h1>Quiz<span>Quest</span></h1>
+      </div>
+      <div class="arcade-subtext">Arcade Console Model 2.0</div>
+    </header>
+
+    <!-- Main Screens Container -->
+    <div class="arcade-screen">
+
+      <!-- SCREEN 1: Setup Dashboard -->
+      <section id="screen-setup" class="arcade-view">
+        <div class="view-header text-center">
+          <h2>Insert Coin & Select Game</h2>
+          <p>Choose from live OpenTrivia categories or construct your own custom quizzes!</p>
+        </div>
+
+        <div class="setup-grid">
+          <!-- Live API Quiz Configuration -->
+          <div class="setup-card">
+            <h3>🌐 OpenTrivia Live Database</h3>
+            <form id="setup-api-form">
+              <div class="form-group">
+                <label for="setup-category">Select Category</label>
+                <div class="select-wrapper">
+                  <select id="setup-category">
+                    <option value="any">Any Category</option>
+                    <option value="9">General Knowledge</option>
+                    <option value="11">Film & Cinema</option>
+                    <option value="12">Music & Audio</option>
+                    <option value="15">Video Games</option>
+                    <option value="17">Science & Nature</option>
+                    <option value="18">Computers & Tech</option>
+                    <option value="22">Geography</option>
+                    <option value="23">History</option>
+                    <option value="21">Sports</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="setup-difficulty">Difficulty Level</label>
+                <div class="select-wrapper">
+                  <select id="setup-difficulty">
+                    <option value="any">Any Difficulty</option>
+                    <option value="easy">🟢 Easy</option>
+                    <option value="medium">🟡 Medium</option>
+                    <option value="hard">🔴 Hard</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="arcade-btn start-api-btn">
+                <span>Play Live Quiz</span>
+                <span class="btn-glow"></span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Custom Quizzes Card -->
+          <div class="setup-card flex-col-between">
+            <div>
+              <h3>💾 Local Custom Quizzes</h3>
+              <div class="custom-quizzes-list-container">
+                <ul id="custom-quizzes-list" class="custom-list">
+                  <!-- Loaded dynamically -->
+                </ul>
+                <div id="no-custom-quizzes" class="empty-list-info">
+                  <p>No custom quizzes created yet. Be the first to build one!</p>
+                </div>
+              </div>
+            </div>
+            
+            <button id="goto-creator-btn" class="arcade-btn secondary-btn">
+              <span>Create Custom Quiz</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: Gameplay Console -->
+      <section id="screen-game" class="arcade-view hidden">
+        <!-- Progress Bar and Score Details -->
+        <div class="game-meta">
+          <div class="meta-box">
+            <span class="meta-label">Progress</span>
+            <span id="game-progress" class="meta-value">0 / 0</span>
+          </div>
+          <div class="meta-box">
+            <span class="meta-label">Score</span>
+            <span id="game-current-score" class="meta-value score-glow">0</span>
+          </div>
+        </div>
+
+        <!-- Question Timer Bar -->
+        <div class="timer-container">
+          <div id="timer-bar" class="timer-bar"></div>
+        </div>
+
+        <!-- Interactive Question Card Flasher -->
+        <div class="question-card-container">
+          <div id="question-card" class="question-card">
+            <!-- Front Side -->
+            <div class="card-side card-front">
+              <p id="question-text">Loading question text...</p>
+            </div>
+            <!-- Back Side -->
+            <div class="card-side card-back">
+              <div class="feedback-content">
+                <span id="feedback-icon" class="feedback-emoji"></span>
+                <h4 id="feedback-title">Correct!</h4>
+                <p id="feedback-desc">Explanation or correct option display...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multiple Choice Options -->
+        <div id="options-grid" class="options-grid">
+          <!-- Buttons dynamically injected -->
+        </div>
+
+        <!-- Controls (Next Button) -->
+        <div class="game-controls">
+          <button id="next-question-btn" class="arcade-btn action-btn hidden">
+            <span>Next Question</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: Creator Studio -->
+      <section id="screen-creator" class="arcade-view hidden">
+        <div class="view-header flex-header">
+          <div>
+            <h2>Quiz Creator Studio</h2>
+            <p>Design a trivia set. Custom quizzes require a title and exactly 3 questions.</p>
+          </div>
+          <button id="creator-back-btn" class="back-link">← Cancel & Back</button>
+        </div>
+
+        <form id="quiz-creator-form">
+          <div class="form-group">
+            <label for="creator-title">Quiz Title</label>
+            <input type="text" id="creator-title" placeholder="e.g. CSS Advanced Challenges" required max="60">
+            <span class="error-text" id="err-creator-title"></span>
+          </div>
+
+          <div id="questions-builder-container" class="questions-builder">
+            <!-- Dynamically populated question builders -->
+          </div>
+
+          <div class="creator-actions">
+            <button type="submit" class="arcade-btn start-api-btn">
+              <span>Save & Compile Quiz</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- SCREEN 4: Scoreboard Summary -->
+      <section id="screen-results" class="arcade-view hidden">
+        <div class="results-header text-center">
+          <h2 id="results-headline">Game Over</h2>
+          <p id="results-subhead">Here is your arcade machine output report</p>
+        </div>
+
+        <div class="results-cabinet">
+          <!-- Final Score Ring -->
+          <div class="score-circle-container">
+            <div class="score-circle">
+              <span class="circle-label">Final Score</span>
+              <span id="results-total-score" class="circle-value">0</span>
+            </div>
+          </div>
+
+          <!-- Breakdown Stats -->
+          <div class="results-stats">
+            <div class="res-stat-row">
+              <span>Correct Answers:</span>
+              <strong id="results-correct-count">0 / 0</strong>
+            </div>
+            <div class="res-stat-row">
+              <span>Accuracy:</span>
+              <strong id="results-accuracy">0%</strong>
+            </div>
+            <div class="res-stat-row">
+              <span>Speed Bonus points:</span>
+              <strong id="results-speed-bonus" class="bonus-glow">+0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button id="results-retry-btn" class="arcade-btn">
+            <span>Play Again</span>
+          </button>
+          <button id="results-home-btn" class="arcade-btn secondary-btn">
+            <span>Exit to Setup</span>
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Cabinet Footer Info -->
+    <footer class="arcade-footer">
+      <div class="footer-lights">
+        <span class="light red"></span>
+        <span class="light yellow"></span>
+        <span class="light green"></span>
+      </div>
+      <p>System Online • Local Quiz Storage Active</p>
+    </footer>
+  </div>
+
+  <!-- Javascript Entry Module -->
+  <script type="module" src="src/js/app.js"></script>
+</body>
+</html>

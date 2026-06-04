@@ -1,0 +1,839 @@
+/* ----------------------------------------------------
+   QuizQuest Cyberpunk Arcade Stylesheet
+   Theme: Midnight-Neon (Cyan, Magenta & Volt Highlights)
+---------------------------------------------------- */
+
+:root {
+  /* Arcade Cyber Colors */
+  --bg-cabinet: #040714;
+  --bg-screen: #0a0d22;
+  --bg-panel: rgba(16, 20, 48, 0.7);
+  
+  --neon-cyan: #00f0ff;
+  --neon-cyan-glow: rgba(0, 240, 255, 0.35);
+  --neon-magenta: #ff007f;
+  --neon-magenta-glow: rgba(255, 0, 127, 0.35);
+  --neon-green: #39ff14;
+  --neon-green-glow: rgba(57, 255, 20, 0.35);
+  --neon-yellow: #fff000;
+  
+  --color-text-bright: #ffffff;
+  --color-text-cyan: #b2f5ff;
+  --color-text-dim: #546594;
+
+  /* Fonts & Radius */
+  --font-arcade: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --border-cabinet: 16px;
+  --border-screen: 8px;
+  
+  --transition-arcade: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --shadow-neon-cyan: 0 0 15px var(--neon-cyan-glow);
+  --shadow-neon-magenta: 0 0 15px var(--neon-magenta-glow);
+}
+
+/* ----------------------------------------------------
+   Core Reset & Background Layouts
+---------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #03050c;
+  background-image: 
+    linear-gradient(rgba(18, 16, 36, 0.6) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(18, 16, 36, 0.6) 2px, transparent 2px);
+  background-size: 40px 40px;
+  color: var(--color-text-cyan);
+  font-family: var(--font-arcade);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* The Arcade Cabinet Shell */
+.arcade-cabinet {
+  width: 100%;
+  max-width: 900px;
+  background-color: var(--bg-cabinet);
+  border: 4px solid #141b3a;
+  border-radius: var(--border-cabinet);
+  padding: 24px;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.8),
+    0 0 40px rgba(0, 240, 255, 0.05),
+    inset 0 0 20px rgba(255, 0, 127, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Arcade Header */
+.arcade-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #161c3b;
+  padding-bottom: 16px;
+}
+
+.arcade-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.arcade-logo-icon {
+  width: 30px;
+  height: 30px;
+  color: var(--neon-magenta);
+  filter: drop-shadow(0 0 6px var(--neon-magenta));
+}
+
+.arcade-header h1 {
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+}
+
+.arcade-header h1 span {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 8px var(--neon-cyan-glow);
+}
+
+.arcade-subtext {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--neon-magenta);
+  letter-spacing: 2px;
+  text-shadow: 0 0 6px var(--neon-magenta-glow);
+}
+
+/* ----------------------------------------------------
+   Arcade View Screen
+---------------------------------------------------- */
+.arcade-screen {
+  background-color: var(--bg-screen);
+  border: 2px solid #1c234b;
+  border-radius: var(--border-screen);
+  padding: 30px;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.9);
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scanlines Effect overlay */
+.arcade-screen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(rgba(18, 16, 36, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0.45;
+}
+
+.arcade-view {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 20px;
+  z-index: 2;
+}
+
+.view-header h2 {
+  color: var(--color-text-bright);
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.view-header p {
+  color: var(--color-text-dim);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.flex-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.back-link {
+  background: transparent;
+  border: none;
+  color: var(--neon-magenta);
+  font-family: var(--font-arcade);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-arcade);
+}
+
+.back-link:hover {
+  text-shadow: 0 0 8px var(--neon-magenta);
+  transform: translateX(-4px);
+}
+
+/* ----------------------------------------------------
+   1. Setup screen elements
+---------------------------------------------------- */
+.setup-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 10px;
+}
+
+.setup-card {
+  background: var(--bg-panel);
+  border: 1px solid #232c66;
+  border-radius: var(--border-screen);
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.setup-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-bright);
+  border-bottom: 1px dashed #232c66;
+  padding-bottom: 8px;
+}
+
+.flex-col-between {
+  justify-content: space-between;
+}
+
+/* Dropdown list boxes */
+.custom-quizzes-list-container {
+  height: 150px;
+  overflow-y: auto;
+  border: 1px solid #1c234b;
+  border-radius: var(--border-screen);
+  background: rgba(5,8,20,0.8);
+  padding: 8px;
+}
+
+.custom-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.custom-quiz-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 6px;
+  transition: var(--transition-arcade);
+}
+
+.custom-quiz-item:hover {
+  background: rgba(0, 240, 255, 0.05);
+  border-color: var(--neon-cyan);
+}
+
+.quiz-item-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-bright);
+  cursor: pointer;
+  flex-grow: 1;
+}
+
+.delete-quiz-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-text-dim);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  transition: var(--transition-arcade);
+}
+
+.delete-quiz-btn:hover {
+  color: var(--neon-magenta);
+  background: rgba(255, 0, 127, 0.1);
+}
+
+.empty-list-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--color-text-dim);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 20px;
+}
+
+/* ----------------------------------------------------
+   Inputs & Arcade Buttons
+---------------------------------------------------- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+}
+
+select, input[type="text"] {
+  width: 100%;
+  padding: 10px 14px;
+  background: #060918;
+  border: 1px solid #232c66;
+  border-radius: 6px;
+  color: var(--color-text-bright);
+  font-family: var(--font-arcade);
+  font-size: 0.9rem;
+  outline: none;
+  transition: var(--transition-arcade);
+}
+
+select:focus, input[type="text"]:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 10px var(--neon-cyan-glow);
+}
+
+.select-wrapper {
+  position: relative;
+}
+.select-wrapper::after {
+  content: '▼';
+  font-size: 0.65rem;
+  position: absolute;
+  right: 14px;
+  top: 15px;
+  color: var(--color-text-dim);
+  pointer-events: none;
+}
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 32px;
+}
+
+/* Arcade Buttons */
+.arcade-btn {
+  padding: 12px 24px;
+  font-family: var(--font-arcade);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--transition-arcade);
+  position: relative;
+  overflow: hidden;
+}
+
+.start-api-btn {
+  background: var(--neon-cyan);
+  border: 1px solid var(--neon-cyan);
+  color: #040714;
+  box-shadow: var(--shadow-neon-cyan);
+}
+
+.start-api-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px var(--neon-cyan);
+  filter: brightness(1.1);
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 1px solid var(--neon-magenta);
+  color: var(--neon-magenta);
+  box-shadow: var(--shadow-neon-magenta);
+}
+
+.secondary-btn:hover {
+  background: var(--neon-magenta);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px var(--neon-magenta);
+}
+
+/* ----------------------------------------------------
+   2. Gameplay Screen Layout
+---------------------------------------------------- */
+.game-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.meta-box {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 16px;
+  background: rgba(5,8,20,0.8);
+  border: 1px solid #1c234b;
+  border-radius: 6px;
+  min-width: 100px;
+}
+
+.meta-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+}
+
+.meta-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-text-bright);
+}
+
+.score-glow {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 8px var(--neon-cyan-glow);
+}
+
+/* Shinking Timer bar */
+.timer-container {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.timer-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan) 0%, var(--neon-magenta) 100%);
+  width: 100%;
+  transition: width 0.1s linear;
+}
+
+/* ----------------------------------------------------
+   3D Card Flip Animation Frame
+---------------------------------------------------- */
+.question-card-container {
+  perspective: 1000px;
+  height: 160px;
+  margin: 10px 0;
+}
+
+.question-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Card flip active state */
+.question-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-side {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--border-screen);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.card-front {
+  background: radial-gradient(circle at center, rgba(16, 20, 48, 0.8) 0%, rgba(10, 13, 34, 0.9) 100%);
+  border: 1px solid #232c66;
+  color: var(--color-text-bright);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.card-back {
+  background: #0b152b;
+  transform: rotateY(180deg);
+  border: 1px solid #1c234b;
+}
+
+.question-card.correct .card-back {
+  border-color: var(--neon-green);
+  box-shadow: inset 0 0 20px rgba(57, 255, 20, 0.1);
+}
+
+.question-card.wrong .card-back {
+  border-color: var(--neon-magenta);
+  box-shadow: inset 0 0 20px rgba(255, 0, 127, 0.1);
+}
+
+.feedback-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.feedback-emoji {
+  font-size: 2rem;
+}
+
+.feedback-content h4 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.question-card.correct #feedback-title {
+  color: var(--neon-green);
+  text-shadow: 0 0 8px var(--neon-green-glow);
+}
+
+.question-card.wrong #feedback-title {
+  color: var(--neon-magenta);
+  text-shadow: 0 0 8px var(--neon-magenta-glow);
+}
+
+#feedback-desc {
+  font-size: 0.9rem;
+  color: var(--color-text-dim);
+}
+
+/* Options multiple choice grid */
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.option-btn {
+  padding: 16px;
+  background: rgba(16, 20, 48, 0.5);
+  border: 1px solid #1c234b;
+  border-radius: 6px;
+  color: var(--color-text-cyan);
+  font-family: var(--font-arcade);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-arcade);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.option-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: var(--color-text-dim);
+  font-weight: 800;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: rgba(0, 240, 255, 0.08);
+  border-color: var(--neon-cyan);
+  color: var(--color-text-bright);
+  transform: translateX(4px);
+}
+
+.option-btn:hover:not(:disabled) .option-letter {
+  background: var(--neon-cyan);
+  color: #040714;
+}
+
+/* Option feedback classes after click */
+.option-btn.selected-correct {
+  background: rgba(57, 255, 20, 0.1) !important;
+  border-color: var(--neon-green) !important;
+  color: var(--neon-green) !important;
+}
+
+.option-btn.selected-wrong {
+  background: rgba(255, 0, 127, 0.1) !important;
+  border-color: var(--neon-magenta) !important;
+  color: var(--neon-magenta) !important;
+}
+
+.option-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Next button centering */
+.game-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.action-btn {
+  background: var(--neon-magenta);
+  border: 1px solid var(--neon-magenta);
+  color: white;
+  box-shadow: var(--shadow-neon-magenta);
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px var(--neon-magenta);
+}
+
+/* ----------------------------------------------------
+   3. Creator Studio Styles
+---------------------------------------------------- */
+.questions-builder {
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border: 1px solid #1c234b;
+  border-radius: var(--border-screen);
+  padding: 16px;
+  background: rgba(5,8,20,0.6);
+}
+
+.question-block {
+  border-bottom: 1px solid #1c234b;
+  padding-bottom: 20px;
+}
+.question-block:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.question-block-header {
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  margin-bottom: 12px;
+}
+
+.error-text {
+  font-size: 0.75rem;
+  color: var(--neon-magenta);
+  min-height: 14px;
+  display: block;
+}
+
+.creator-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ----------------------------------------------------
+   4. Scoreboard Summary screen
+---------------------------------------------------- */
+.results-cabinet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  background: var(--bg-panel);
+  border: 1px solid #1c234b;
+  border-radius: var(--border-screen);
+  padding: 30px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+.score-circle-container {
+  position: relative;
+}
+
+.score-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 4px solid var(--neon-cyan);
+  box-shadow: 
+    0 0 20px var(--neon-cyan-glow),
+    inset 0 0 20px var(--neon-cyan-glow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+.circle-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+}
+
+.circle-value {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--color-text-bright);
+}
+
+.results-stats {
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.res-stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  color: var(--color-text-cyan);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  padding-bottom: 8px;
+}
+
+.res-stat-row strong {
+  color: var(--color-text-bright);
+}
+
+.bonus-glow {
+  color: var(--neon-yellow) !important;
+  text-shadow: 0 0 6px rgba(255, 240, 0, 0.4);
+}
+
+.results-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* ----------------------------------------------------
+   Cabinet Footer Design
+---------------------------------------------------- */
+.arcade-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 2px solid #161c3b;
+  padding-top: 16px;
+  font-size: 0.8rem;
+  color: var(--color-text-dim);
+}
+
+.footer-lights {
+  display: flex;
+  gap: 10px;
+}
+
+.light {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: block;
+}
+
+.light.red {
+  background-color: #ff3366;
+  box-shadow: 0 0 6px #ff3366;
+}
+.light.yellow {
+  background-color: #ffcc00;
+  box-shadow: 0 0 6px #ffcc00;
+  animation: blinkLight 1s infinite alternate;
+}
+.light.green {
+  background-color: #33ff66;
+  box-shadow: 0 0 6px #33ff66;
+}
+
+/* ----------------------------------------------------
+   Arcade Custom Scrollbars
+---------------------------------------------------- */
+.custom-quizzes-list-container::-webkit-scrollbar,
+.questions-builder::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-quizzes-list-container::-webkit-scrollbar-track,
+.questions-builder::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-quizzes-list-container::-webkit-scrollbar-thumb,
+.questions-builder::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+.custom-quizzes-list-container::-webkit-scrollbar-thumb:hover,
+.questions-builder::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-cyan);
+}
+
+/* ----------------------------------------------------
+   Cabinet Animations Keyframes
+---------------------------------------------------- */
+@keyframes blinkLight {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 15px var(--neon-cyan-glow), inset 0 0 15px var(--neon-cyan-glow); }
+  50% { box-shadow: 0 0 25px rgba(0, 240, 255, 0.6), inset 0 0 25px rgba(0, 240, 255, 0.6); }
+  100% { box-shadow: 0 0 15px var(--neon-cyan-glow), inset 0 0 15px var(--neon-cyan-glow); }
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Responsive Grid adjustment */
+@media (max-width: 768px) {
+  .setup-grid {
+    grid-template-columns: 1fr;
+  }
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+  .arcade-screen {
+    padding: 16px;
+  }
+}
